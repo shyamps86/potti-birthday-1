@@ -132,7 +132,7 @@ body .app{padding-top:max(70px,env(safe-area-inset-top))}
 
 <!-- 1 LOCK -->
 <style>
-.lock svg{width:120px;height:auto;margin:0 auto 4px;display:block;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 10px 16px var(--main))}
+.lock svg{width:120px;height:auto;margin:0 auto 4px;display:block;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 10px 16px transparent)}
 .lock #shackle{transition:transform .6s cubic-bezier(.3,1.6,.6,1)}
 .lock.open #shackle{transform:translateY(-14px) rotate(-18deg);transform-origin:78px 40px}
 .lock .slots{display:flex;justify-content:center;gap:5px;margin:8px 0 2px}
@@ -320,7 +320,13 @@ body .app{padding-top:max(70px,env(safe-area-inset-top))}
 .why h2 .mo{display:inline-block;color:#3b0a22;background:var(--accent);padding:0 12px 2px;border-radius:14px;transform:rotate(3deg);text-shadow:none;box-shadow:0 10px 22px -10px var(--accent)}
 .why h2 .em{display:inline-block;font-size:.8em;animation:beat 1.6s ease-in-out infinite}
 .why .ba{--t:var(--c);color:var(--t);font:700 26px/1.1 Caveat,cursive}
-.why .ba{background:var(--c);border:2px solid var(--c);transform:rotateY(180deg)}
+.why .ba{background:var(--card);border:2px solid var(--line);transform:rotateY(180deg)}
+.why .in{-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
+.why .f.flip .in{-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
+.why .fa{-webkit-transform:rotateY(0deg) translateZ(1px);transform:rotateY(0deg) translateZ(1px);z-index:2}
+.why .ba{-webkit-transform:rotateY(180deg) translateZ(1px);transform:rotateY(180deg) translateZ(1px);z-index:1}
+.why .f.flip .fa{visibility:hidden;transition:visibility 0s .35s}
+.why .f.flip .fa::after{display:none}
 </style>
 <section class="scr why" id="s5">
   <h2 class="wh">Reasons I <span class="hl">love you</span> <span class="mo">more</span> <span class="em">😂</span></h2>
@@ -331,7 +337,7 @@ body .app{padding-top:max(70px,env(safe-area-inset-top))}
 <!-- 7 CAKE -->
 <style>
 .cake .wrap{position:relative}
-.cake svg{width:min(280px,76vw);height:auto;max-height:52vh;margin:6px auto 0;display:block;cursor:pointer;filter:drop-shadow(0 12px 18px var(--main))}
+.cake svg{width:min(280px,76vw);height:auto;max-height:52vh;margin:6px auto 0;display:block;cursor:pointer;filter:drop-shadow(0 12px 18px transparent)}
 .cake .fl{transform-box:fill-box;transform-origin:center bottom;animation:flick .5s ease-in-out infinite alternate;transition:opacity .4s,transform .4s}
 .cake .fl.out{opacity:0;transform:scale(.2);animation:none}
 @keyframes flick{0%{transform:scale(1,1) rotate(0)}40%{transform:scale(.95,1.05) rotate(1.5deg)}70%{transform:scale(1.03,.97) rotate(-1deg)}100%{transform:scale(.97,1.04) rotate(.8deg)}}
@@ -732,7 +738,7 @@ body .app{padding-top:max(70px,env(safe-area-inset-top))}
   const N = 10;
   let step = 0;
   const done = Array(N).fill(false);
-  if (/"\[[^\]"]+\]|\[(name|question|option|memory|reason|your letter|gift)[^\]]*\]/.test(JSON.stringify(C)) || !C.code) $("preview").hidden = false;
+  if (/\[(name|question|option|memory|reason|your letter|gift)[^\]]*\]/.test(JSON.stringify(C)) || !C.code) $("preview").hidden = false;
   $("dots").innerHTML = Array(N).fill("<i></i>").join("");
   const enter = {};
   $("next").onclick = () => {
